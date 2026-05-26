@@ -1,0 +1,81 @@
+name: smartpond
+description: "A new Flutter project."
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase
+  cloud_firestore: ^5.4.3
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+
+  # Auth & Social Login
+  google_sign_in: ^6.2.1
+
+  # MQTT untuk komunikasi IoT
+  mqtt_client: ^9.8.1
+
+  # Format tanggal & internasionalisasi
+  intl: ^0.20.2
+
+  # Layout & UI
+  flutter_staggered_grid_view: ^0.7.0
+  flutter_blurhash: ^0.9.1
+  cupertino_icons: ^1.0.8
+
+  # Gauge untuk dashboard (Syncfusion)
+  syncfusion_flutter_gauges: ^32.1.20
+
+  # Chart modern untuk grafik riwayat sensor
+  
+
+  # === TAMBAHAN UNTUK FITUR EXPORT CSV ===
+  csv: ^6.0.0                    # Membuat file CSV
+  path_provider: ^2.1.4          # Akses direktori penyimpanan
+  share_plus: ^10.0.3            # Share file CSV ke WhatsApp, Email, dll
+  pdf: ^3.11.3
+  latlong2: ^0.9.1
+  flutter_map: ^8.2.2
+  firebase_storage: ^12.4.10
+  image_picker: ^1.2.1
+  flutter_image_compress: ^2.4.0
+  equatable: ^2.0.7
+  fl_chart: ^1.1.1
+  cloudinary_public: ^0.23.1
+  flutter_map_marker_popup: ^8.1.0
+  loader_overlay: ^5.0.0
+  firebase_messaging: ^15.2.10
+  flutter_local_notifications: ^19.5.0
+  onesignal_flutter: ^5.3.5
+  http: ^1.6.0
+  excel: ^4.0.6
+  url_launcher: ^6.3.2
+  
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/1.png
+    - assets/2.png
+    - assets/3.png
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/1.png"
+  min_sdk_android: 21

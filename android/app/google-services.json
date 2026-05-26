@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "801473058593",
+    "project_id": "smartpond-1dc7f",
+    "storage_bucket": "smartpond-1dc7f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:801473058593:android:a48dd2571b2afc48cb1060",
+        "android_client_info": {
+          "package_name": "com.sagedral.smartpond"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "801473058593-7ol301ag39v6nm02hglt936ub95ku41v.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.sagedral.smartpond",
+            "certificate_hash": "b8f5ae851ed0a4d276f8d4d60f8546e7d86fa32f"
+          }
+        },
+        {
+          "client_id": "801473058593-j8j17c5tv78agrmn131651rmeb62pbqf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7tXE6t4JpcWhx4MOf3llzHYKweEKCkxc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "801473058593-j8j17c5tv78agrmn131651rmeb62pbqf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "801473058593-1tmifgmc77905i6qdmifmhidr1do8k5s.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.sagedral.smartpond"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

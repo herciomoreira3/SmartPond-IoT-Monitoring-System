@@ -1,0 +1,86 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==================== HELPER FUNCTIONS ====================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function userHasAccessToDevice(deviceResource) {
+      return request.auth.uid in deviceResource.data.allowedUsers;
+    }
+
+    function userHasAccessToAlert(alertResource) {
+      let devicePath = /databases/$(database)/documents/smartponds/main/devices/$(alertResource.data.deviceId);
+      return exists(devicePath) &&
+             userHasAccessToDevice(get(devicePath));
+    }
+
+    // ==================== ROOT & GENERAL ====================
+    match /smartponds/{document=**} {
+      // Root doc boleh dibaca semua user login (untuk status/config)
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ==================== USERS ====================
+    match /users/{userId} {
+      allow read: if request.auth.uid == userId || isAdmin();
+      allow write: if request.auth.uid == userId || isAdmin();
+      allow list: if isAdmin();
+    }
+
+    // ==================== DEVICES ====================
+    match /smartponds/main/devices/{deviceId} {
+      allow read, list: if isAuthenticated() && (
+        isAdmin() ||
+        userHasAccessToDevice(resource)
+      );
+      allow write, create, update, delete: if isAdmin();
+    }
+
+    // ==================== MAPS ====================
+    match /smartponds/main/maps/{mapId} {
+      allow read, list: if isAuthenticated() && (
+        isAdmin() ||
+        userHasAccessToDevice(
+          get(/databases/$(database)/documents/smartponds/main/devices/$(mapId))
+        )
+      );
+      allow write, create, update, delete: if isAdmin();
+    }
+
+    // ==================== ALERTS ====================
+    match /smartponds/main/alerts/{alertId} {
+      allow read, list: if isAuthenticated() && (
+        isAdmin() ||
+        userHasAccessToAlert(resource)
+      );
+      allow write, create, update, delete: if isAdmin();  // Biasanya dari sistem
+    }
+
+    // ==================== HISTORY ====================
+    match /smartponds/main/history/{historyId} {
+      allow read, list: if isAuthenticated() && (
+        isAdmin() ||
+        userHasAccessToDevice(
+          get(/databases/$(database)/documents/smartponds/main/devices/$(resource.data.deviceId))
+        )
+      );
+      allow write, create, update, delete: if isAdmin();
+    }
+
+    // ==================== CONFIGS (MQTT dll) ====================
+    match /smartponds/main/configs/{configId} {
+      allow read, list: if isAdmin();
+      allow write, create, update, delete: if isAdmin();
+    }
+  }
+}

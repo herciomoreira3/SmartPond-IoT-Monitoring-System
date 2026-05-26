@@ -1,0 +1,31 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "smartpond-1dc7f",
+          "appId": "1:801473058593:android:a48dd2571b2afc48cb1060",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "smartpond-1dc7f",
+          "configurations": {
+            "android": "1:801473058593:android:a48dd2571b2afc48cb1060",
+            "ios": "1:801473058593:ios:f55912abfad945d3cb1060",
+            "macos": "1:801473058593:ios:f55912abfad945d3cb1060",
+            "web": "1:801473058593:web:6f421d3690c88e8dcb1060",
+            "windows": "1:801473058593:web:a5f8f43ad883ce12cb1060"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "database": "(default)",
+    "location": "asia-southeast2",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}
